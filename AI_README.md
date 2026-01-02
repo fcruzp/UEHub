@@ -43,5 +43,8 @@ El backend debe ejecutar un subproceso:
 - **State Management:** React Hooks (useState, useEffect, useCallback, useRef).
 - **Localization:** Sistema simple de i18n en `constants.tsx` (ES/EN).
 
+'Para que no haya problemas con la ejecución de scripts de Python en Windows'
+`Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
 ---
 *Nota para la IA: Al trabajar en esta aplicación, mantén la estética "Dark/Cyberpunk" y prioriza la legibilidad del código ES6. No intentes modificar la lógica de escaneo simulada sin tener el puente del backend listo.*

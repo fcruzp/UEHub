@@ -32,19 +32,35 @@ The `admin` user has full access to the system, including:
 
 ## Installation & Setup
 
-The project uses a unified runner to simplify the installation of both the React frontend and Python backend.
+The project uses a unified runner (`run.py`) to simplify the operation of both the React frontend and Python backend. For the best experience, we recommend using a Python virtual environment.
 
-1.  **First Time Setup**:
-    Run the following command to install all necessary Node.js and Python dependencies and start the application:
-    ```bash
-    'python run.py --install'
-    ```
+### 1. Initial Python Setup (Recommended)
+Before running the installer, create and set up your virtual environment:
 
-2.  **Regular Start**:
-    To start both the frontend and backend servers after the initial installation:
-    ```bash
-    'python run.py'
-    ```
+```powershell
+# Create the environment
+'python -m venv .venv'
+
+# Activate the environment (Windows PowerShell)
+'.\.venv\Scripts\activate'
+```
+
+> [!IMPORTANT]
+> If you get a "SecurityError" or "UnauthorizedAccess" when activating on Windows, run this command once to allow local scripts:
+> `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
+### 2. Full Application Installation
+Run the following command to install all necessary Node.js and Python dependencies:
+```bash
+'python run.py --install'
+```
+*The script will automatically detect your `.venv` and install the backend requirements inside it.*
+
+### 3. Regular Start
+To start both the frontend and backend servers anytime:
+```bash
+'python run.py'
+```
 
 ## Basic Usage
 

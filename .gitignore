@@ -12,6 +12,21 @@ dist
 dist-ssr
 *.local
 
+# Python virtual environment
+.venv/
+
+# Environment and Data
+.env
+.env.local
+uehub.db
+thumbnails/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# AI Documentation
+AI_README.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -3,10 +3,32 @@ import sys
 import os
 import time
 import webbrowser
+from pathlib import Path
+
+def get_python_executable():
+    """Returns the path to the python executable inside .venv if it exists."""
+    cwd = Path.cwd()
+    venv_dir = cwd / ".venv"
+    
+    if venv_dir.exists():
+        # Windows
+        win_python = venv_dir / "Scripts" / "python.exe"
+        if win_python.exists():
+            return str(win_python)
+        
+        # Unix/macOS
+        unix_python = venv_dir / "bin" / "python"
+        if unix_python.exists():
+            return str(unix_python)
+            
+    return sys.executable
 
 def install_dependencies():
+    python_exe = get_python_executable()
+    print(f"--- Usando intérprete: {python_exe} ---")
+    
     print("--- Instalando dependencias del Backend... ---")
-    subprocess.check_call([sys.executable, "-m", "pip", "install", "fastapi", "uvicorn", "sqlalchemy", "pydantic"])
+    subprocess.check_call([python_exe, "-m", "pip", "install", "fastapi", "uvicorn", "sqlalchemy", "pydantic"])
     
     print("--- Instalando dependencias del Frontend (NPM)... ---")
     try:
@@ -16,9 +38,11 @@ def install_dependencies():
         print("Asegúrate de tener Node.js y NPM instalados.")
 
 def run_stack():
+    python_exe = get_python_executable()
+    
     # 1. Start Backend in separate process
-    print("--- Iniciando Backend (FastAPI on port 5000)... ---")
-    backend = subprocess.Popen([sys.executable, "server.py"], cwd=os.getcwd())
+    print(f"--- Iniciando Backend con: {python_exe} ---")
+    backend = subprocess.Popen([python_exe, "server.py"], cwd=os.getcwd())
     
     # 2. Check if Vite is installed and try to run frontend
     print("--- Iniciando Frontend (Vite)... ---")
