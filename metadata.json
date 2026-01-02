@@ -1,0 +1,7 @@
+{
+  "name": "Unreal Engine Project Hub",
+  "description": "An advanced project manager for Unreal Engine developers with task management, metadata tracking, and engine integration.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
